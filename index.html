@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Fast Clicker</title>
+</head>
+<body class="bg-gray-900 flex items-center justify-center h-screen text-white">
+    <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-8 rounded-3xl shadow-2xl text-center w-80">
+        <h2 class="text-2xl font-bold mb-4">Fast Clicker</h2>
+        <div class="text-4xl font-mono mb-6" id="timer">10s</div>
+        <div class="text-6xl font-bold text-cyan-400 mb-6" id="score">0</div>
+        <button id="clickBtn" class="w-full py-4 bg-cyan-500 hover:bg-cyan-400 transition-all rounded-xl font-bold shadow-[0_0_15px_rgba(34,211,238,0.5)] mb-4">
+            BOSING!
+        </button>
+        <button id="resetBtn" class="text-sm text-gray-400 hover:text-white underline">Qaytadan boshlash</button>
+    </div>
+
+    <script>
+        let score = 0, timeLeft = 10, timerActive = false, interval;
+        const scoreEl = document.getElementById('score'), 
+              timerEl = document.getElementById('timer'), 
+              btn = document.getElementById('clickBtn');
+
+        btn.addEventListener('click', () => {
+            if (!timerActive && timeLeft > 0) {
+                timerActive = true;
+                interval = setInterval(() => {
+                    timeLeft--;
+                    timerEl.innerText = timeLeft + 's';
+                    if (timeLeft <= 0) {
+                        clearInterval(interval);
+                        btn.disabled = true;
+                        btn.innerText = "Tugadi!";
+                    }
+                }, 1000);
+            }
+            if (timeLeft > 0) {
+                score++;
+                scoreEl.innerText = score;
+            }
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            location.reload();
+        });
+    </script>
+</body>
+</html>
